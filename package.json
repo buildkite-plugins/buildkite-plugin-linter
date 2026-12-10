@@ -6,7 +6,7 @@
     "isomorphic-git": "1.45.3",
     "js-yaml": "5.6.0",
     "tap": "21.8.1",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {
     "chai": "6.3.0",
