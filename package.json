@@ -4,7 +4,7 @@
     "ajv": "8.20.0",
     "compare-versions": "6.1.1",
     "isomorphic-git": "1.45.16",
-    "js-yaml": "5.6.0",
+    "js-yaml": "5.6.1",
     "tap": "21.8.2",
     "yargs": "18.2.1"
   },
