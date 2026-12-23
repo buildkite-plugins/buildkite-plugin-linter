@@ -6,7 +6,7 @@ Features:
 
 * Checks for a plugin.yml file (and validates it against [the plugin.yml JSON schema](lib/plugin-yaml-schema.yml))
 * Checks that all readme examples match the plugin’s schema
-* Check the readme version numbers are up-to-date with the latest plugin version
+* Check the readme version numbers are up-to-date with the latest plugin version, ignoring pre-releases
 * Machine-parseable TAP output
 
 Further reading and tools:
