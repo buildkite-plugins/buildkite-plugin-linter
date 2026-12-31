@@ -20,7 +20,7 @@ function initGitFixture (dir) {
 
 describe('readme-version-number-linter', () => {
   describe('readme with current version numbers', () => {
-    it('should be valid', async () => {
+    it('ignores colons in comments and inline configuration', async () => {
       assert(await linter({
         id: 'up-to-date',
         path: initGitFixture(join(fixtures, 'up-to-date')),
@@ -28,6 +28,24 @@ describe('readme-version-number-linter', () => {
         silent: true
       }, tap))
     })
+  })
+  it('rejects outdated string references even when skipping invalid versions', async () => {
+    assert.isFalse(await linter({
+      id: 'org/deploy',
+      path: initGitFixture(join(fixtures, 'up-to-date')),
+      readme: 'string-ref.md',
+      skipInvalid: true,
+      silent: true
+    }, tap))
+  })
+  it('rejects outdated versions in flow-style plugin mappings', async () => {
+    assert.isFalse(await linter({
+      id: 'org/deploy',
+      path: initGitFixture(join(fixtures, 'up-to-date')),
+      readme: 'flow-map.md',
+      skipInvalid: true,
+      silent: true
+    }, tap))
   })
   describe('readme with higher version numbers', () => {
     it('should be valid', async () => {
