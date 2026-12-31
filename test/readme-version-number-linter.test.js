@@ -38,6 +38,15 @@ describe('readme-version-number-linter', () => {
       silent: true
     }, tap))
   })
+  it('rejects outdated versions in flow-style plugin mappings', async () => {
+    assert.isFalse(await linter({
+      id: 'org/deploy',
+      path: initGitFixture(join(fixtures, 'up-to-date')),
+      readme: 'flow-map.md',
+      skipInvalid: true,
+      silent: true
+    }, tap))
+  })
   describe('readme with higher version numbers', () => {
     it('should be valid', async () => {
       assert(await linter({
