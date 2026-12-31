@@ -107,4 +107,32 @@ describe('readme-version-number-linter', () => {
       }, tap))
     })
   })
+  describe('repo with a pre-release tag newer than the latest release', () => {
+    it('should accept the latest release', async () => {
+      assert(await linter({
+        id: 'pre-release-tags',
+        path: initGitFixture(join(fixtures, 'pre-release-tags')),
+        readme: 'README.md',
+        silent: true
+      }, tap))
+    })
+    it('should reject versions older than the latest release', async () => {
+      assert.isFalse(await linter({
+        id: 'pre-release-tags',
+        path: initGitFixture(join(fixtures, 'pre-release-tags')),
+        readme: 'out-of-date.md',
+        silent: true
+      }, tap))
+    })
+  })
+  describe('repo with only pre-release tags', () => {
+    it('should skip the check', async () => {
+      assert(await linter({
+        id: 'only-pre-release-tags',
+        path: initGitFixture(join(fixtures, 'only-pre-release-tags')),
+        readme: 'README.md',
+        silent: true
+      }, tap))
+    })
+  })
 })
